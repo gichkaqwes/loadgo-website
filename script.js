@@ -8,6 +8,28 @@ function toggleMenu() {
   document.getElementById('mobNav').classList.toggle('open');
 }
 
+// Cookie banner
+(function() {
+  if (!localStorage.getItem('cookieChoice')) {
+    setTimeout(() => document.getElementById('cookieBanner').classList.add('visible'), 1200);
+  }
+})();
+function cookieAccept() {
+  localStorage.setItem('cookieChoice', 'accepted');
+  document.getElementById('cookieBanner').classList.remove('visible');
+}
+function cookieDecline() {
+  localStorage.setItem('cookieChoice', 'declined');
+  document.getElementById('cookieBanner').classList.remove('visible');
+}
+
+// Emergency banner
+function closeEmergency() {
+  const b = document.getElementById('emergencyBanner');
+  b.classList.add('hidden');
+  document.body.classList.add('banner-closed');
+}
+
 // Reveal on scroll
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(el => {
@@ -15,6 +37,18 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal, .reveal-delay').forEach(el => revealObserver.observe(el));
+
+// Staggered card animations
+const staggerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const delay = (parseInt(el.getAttribute('data-stagger') || '0')) * 100;
+    setTimeout(() => el.classList.add('visible'), delay);
+    staggerObserver.unobserve(el);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.stagger-card').forEach(el => staggerObserver.observe(el));
 
 // Animated counters
 const counterObserver = new IntersectionObserver((entries) => {
@@ -59,6 +93,19 @@ function toggleFaq(btn) {
     answer.classList.add('open');
     btn.classList.add('open');
   }
+}
+
+// Hero mini form
+function heroFormSubmit() {
+  const from = document.getElementById('hfFrom').value.trim();
+  const to = document.getElementById('hfTo').value.trim();
+  const phone = document.getElementById('hfPhone').value.trim();
+  if (!from || !to || !phone) {
+    alert('Please fill in all 3 fields to get your quote.');
+    return;
+  }
+  const msg = encodeURIComponent(`Hi! I'd like a quote.\nFrom: ${from}\nTo: ${to}\nPhone: ${phone}`);
+  window.open(`https://wa.me/447700000000?text=${msg}`, '_blank');
 }
 
 // Quote form

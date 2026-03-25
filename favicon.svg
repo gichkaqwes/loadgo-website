@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1a2744"/>
+  <!-- Truck body -->
+  <rect x="6" y="28" width="34" height="20" rx="3" fill="#f5820a"/>
+  <!-- Cab -->
+  <rect x="40" y="32" width="18" height="16" rx="3" fill="#f5820a"/>
+  <!-- Cab window -->
+  <rect x="42" y="34" width="10" height="8" rx="2" fill="#1a2744" opacity="0.7"/>
+  <!-- Cargo box highlight -->
+  <rect x="6" y="28" width="34" height="4" rx="0" fill="#d96e08" opacity="0.5"/>
+  <!-- Load&Go text line -->
+  <rect x="10" y="36" width="26" height="3" rx="1.5" fill="white" opacity="0.4"/>
+  <!-- Wheels -->
+  <circle cx="18" cy="50" r="6" fill="#1a2744"/>
+  <circle cx="18" cy="50" r="3.5" fill="#f5820a"/>
+  <circle cx="18" cy="50" r="1.5" fill="#1a2744"/>
+  <circle cx="48" cy="50" r="6" fill="#1a2744"/>
+  <circle cx="48" cy="50" r="3.5" fill="#f5820a"/>
+  <circle cx="48" cy="50" r="1.5" fill="#1a2744"/>
+  <!-- Ground line -->
+  <rect x="4" y="56" width="56" height="2" rx="1" fill="#f5820a" opacity="0.3"/>
+</svg>
